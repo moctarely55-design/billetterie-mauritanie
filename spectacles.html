@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tous les Spectacles - Billets Mauritanie</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary-custom">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">
+                <i class="bi bi-stars"></i> BILLETS MAURITANIE
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Accueil</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="spectacles.html">Spectacles</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="mes-billets.html">Mes Billets</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="admin.html">
+                            <i class="bi bi-shield-lock"></i> Admin
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="scanner.html">
+                            <i class="bi bi-qr-code-scan"></i> Scanner
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <div class="bg-primary-custom text-white py-5">
+        <div class="container text-center">
+            <h1 class="display-4 fw-bold">🎪 Tous les Spectacles</h1>
+            <p class="lead">Découvrez tous nos événements culturels en Mauritanie</p>
+        </div>
+    </div>
+
+    <!-- Filtres -->
+    <div class="container my-5">
+        <div class="filter-section">
+            <h5 class="mb-3"><i class="bi bi-funnel"></i> Filtrer les spectacles</h5>
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <label class="form-label">Ville</label>
+                    <select class="form-select" id="filterVille" onchange="applyFilters()">
+                        <option value="">Toutes les villes</option>
+                        <option value="Nouakchott">Nouakchott</option>
+                        <option value="Nouadhibou">Nouadhibou</option>
+                        <option value="Rosso">Rosso</option>
+                        <option value="Kaédi">Kaédi</option>
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Genre</label>
+                    <select class="form-select" id="filterGenre" onchange="applyFilters()">
+                        <option value="">Tous les genres</option>
+                        <option value="Musique traditionnelle">Musique traditionnelle</option>
+                        <option value="Festival culturel">Festival culturel</option>
+                        <option value="Théâtre musical">Théâtre musical</option>
+                        <option value="Hip-hop mauritanien">Hip-hop mauritanien</option>
+                        <option value="Jazz fusion">Jazz fusion</option>
+                        <option value="World music">World music</option>
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Recherche</label>
+                    <input type="text" class="form-control" id="filterSearch" placeholder="Nom, artiste..." onkeyup="applyFilters()">
+                </div>
+            </div>
+            <div class="mt-3">
+                <button class="btn btn-outline-secondary btn-sm" onclick="resetFilters()">
+                    <i class="bi bi-x-circle"></i> Réinitialiser les filtres
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Liste des spectacles -->
+    <div class="container mb-5">
+        <div class="row" id="allSpectacles">
+            <div class="col-12 text-center">
+                <div class="loader"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h5 class="fw-bold mb-3"><i class="bi bi-stars"></i> BILLETS MAURITANIE</h5>
+                    <p>Votre plateforme de réservation de spectacles en Mauritanie. Paiement mobile sécurisé.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="bi bi-facebook"></i></a>
+                        <a href="#"><i class="bi bi-instagram"></i></a>
+                        <a href="#"><i class="bi bi-twitter"></i></a>
+                        <a href="#"><i class="bi bi-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5 class="fw-bold mb-3">Liens rapides</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="spectacles.html">Spectacles</a></li>
+                        <li><a href="mes-billets.html">Mes billets</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="admin.html">Administration</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5 class="fw-bold mb-3">Contact</h5>
+                    <p><i class="bi bi-telephone-fill"></i> +222 45 25 00 00</p>
+                    <p><i class="bi bi-envelope-fill"></i> contact@billets-mr.com</p>
+                    <p><i class="bi bi-geo-alt-fill"></i> Nouakchott, Mauritanie</p>
+                </div>
+            </div>
+            <hr class="border-light">
+            <p class="text-center mb-0 small">
+                © 2025 Billets Mauritanie. Tous droits réservés.
+            </p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

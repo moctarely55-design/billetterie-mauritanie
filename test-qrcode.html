@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test QR Code - Billets Mauritanie</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .test-ticket {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 30px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        .qr-display {
+            text-align: center;
+            padding: 20px;
+            border: 2px dashed #006233;
+            border-radius: 10px;
+            margin: 20px 0;
+            background: #f8f9fa;
+        }
+        .ticket-info {
+            background: #e8f5e9;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        .instructions {
+            background: #e3f2fd;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary-custom">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">
+                <i class="bi bi-stars"></i> BILLETS MAURITANIE
+            </a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="scanner.html">
+                    <i class="bi bi-qr-code-scan"></i> Tester le Scanner
+                </a>
+                <a class="nav-link" href="index.html">
+                    <i class="bi bi-house"></i> Accueil
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Contenu -->
+    <div class="container my-5">
+        <h1 class="text-center mb-4">🔍 Test QR Code Fonctionnel</h1>
+        
+        <div id="testQRCode">
+            <!-- Le QR code sera généré ici -->
+        </div>
+        
+        <div class="alert alert-info mt-4">
+            <h5><i class="bi bi-info-circle"></i> À propos des QR codes</h5>
+            <p>Ce QR code contient toutes les informations du billet au format JSON. Quand vous le scannez avec l'application scanner, les données sont décodées et affichées automatiquement.</p>
+            <p><strong>Données encodées :</strong> ID billet, client, spectacle, date, heure, lieu, prix, etc.</p>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            if (document.getElementById('testQRCode')) {
+                loadTestQRCode();
+            }
+        });
+    </script>
+</body>
+</html>

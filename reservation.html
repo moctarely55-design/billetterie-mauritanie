@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Réservation - Billets Mauritanie</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .payment-option {
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .payment-option:hover {
+            border-color: #006233;
+            background-color: rgba(0, 98, 51, 0.05);
+        }
+        .payment-option.selected {
+            border-color: #006233;
+            background-color: rgba(0, 98, 51, 0.1);
+        }
+        .payment-option input[type="radio"] {
+            margin-right: 10px;
+        }
+        .spectacle-preview {
+            border: 2px solid #006233;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .spectacle-preview img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary-custom">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">
+                <i class="bi bi-stars"></i> BILLETS MAURITANIE
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Accueil</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="spectacles.html">Spectacles</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="mes-billets.html">Mes Billets</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="admin.html">
+                            <i class="bi bi-shield-lock"></i> Admin
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="scanner.html">
+                            <i class="bi bi-qr-code-scan"></i> Scanner
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <div class="bg-primary-custom text-white py-4">
+        <div class="container text-center">
+            <h1 class="fw-bold"><i class="bi bi-ticket-detailed"></i> Réserver votre billet</h1>
+            <p class="mb-0">Complétez le formulaire ci-dessous pour finaliser votre réservation</p>
+        </div>
+    </div>
+
+    <!-- Formulaire de réservation -->
+    <div class="container my-5">
+        <div class="row">
+            <!-- Informations du spectacle -->
+            <div class="col-md-4 mb-4">
+                <div id="spectacleInfo">
+                    <div class="spectacle-preview">
+                        <div class="text-center p-3 bg-primary-custom text-white">
+                            <h5 class="mb-0" id="spectacleTitle">Chargement...</h5>
+                        </div>
+                        <div class="p-3">
+                            <p><i class="bi bi-person-fill"></i> <span id="spectacleArtist"></span></p>
+                            <p><i class="bi bi-calendar3"></i> <span id="spectacleDate"></span></p>
+                            <p><i class="bi bi-clock"></i> <span id="spectacleTime"></span></p>
+                            <p><i class="bi bi-geo-alt-fill"></i> <span id="spectacleLocation"></span></p>
+                            <hr>
+                            <p class="text-center mb-0">
+                                <strong class="text-success fs-4" id="spectaclePrice">0 MRU</strong>
+                                <small class="text-muted d-block">par place</small>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="alert alert-info mt-4">
+                    <i class="bi bi-shield-check"></i> <strong>Paiement sécurisé</strong><br>
+                    <small>Vos données sont protégées et cryptées</small>
+                </div>
+            </div>
+
+            <!-- Formulaire -->
+            <div class="col-md-8">
+                <div class="card">
+                    <div class="card-body p-4">
+                        <form id="reservationForm">
+                            <!-- Informations client -->
+                            <h5 class="mb-3"><i class="bi bi-person-circle"></i> Vos informations</h5>
+                            <div class="row g-3 mb-4">
+                                <div class="col-md-6">
+                                    <label class="form-label">Nom complet *</label>
+                                    <input type="text" class="form-control" id="clientName" required placeholder="Ex: Mohamed Ould Ahmed">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Téléphone *</label>
+                                    <input type="tel" class="form-control" id="clientPhone" required placeholder="+222 XX XX XX XX">
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label">Email (optionnel)</label>
+                                    <input type="email" class="form-control" id="clientEmail" placeholder="votre@email.com">
+                                </div>
+                            </div>
+
+                            <!-- Nombre de places -->
+                            <h5 class="mb-3"><i class="bi bi-people"></i> Nombre de places</h5>
+                            <div class="mb-4">
+                                <div class="input-group">
+                                    <button class="btn btn-outline-secondary" type="button" onclick="changePlaces(-1)">-</button>
+                                    <input type="number" class="form-control text-center" id="nbPlaces" min="1" max="10" value="1" required>
+                                    <button class="btn btn-outline-secondary" type="button" onclick="changePlaces(1)">+</button>
+                                </div>
+                                <small class="text-muted">Maximum 10 places par réservation</small>
+                            </div>
+
+                            <!-- Mode de paiement -->
+                            <h5 class="mb-3"><i class="bi bi-credit-card"></i> Mode de paiement</h5>
+                            <div class="mb-4">
+                                <div class="payment-option" onclick="selectPayment('bankily')">
+                                    <input type="radio" name="payment" value="bankily" id="payBankily" required>
+                                    <label for="payBankily" class="ms-2 d-flex align-items-center justify-content-between flex-grow-1">
+                                        <div>
+                                            <i class="bi bi-phone text-primary fs-4"></i>
+                                            <strong class="ms-2">Bankily</strong>
+                                        </div>
+                                        <small class="text-muted">Mobile money</small>
+                                    </label>
+                                </div>
+
+                                <div class="payment-option" onclick="selectPayment('masrvi')">
+                                    <input type="radio" name="payment" value="masrvi" id="payMasrvi">
+                                    <label for="payMasrvi" class="ms-2 d-flex align-items-center justify-content-between flex-grow-1">
+                                        <div>
+                                            <i class="bi bi-credit-card text-success fs-4"></i>
+                                            <strong class="ms-2">Masrvi</strong>
+                                        </div>
+                                        <small class="text-muted">Carte bancaire</small>
+                                    </label>
+                                </div>
+
+                                <div class="payment-option" onclick="selectPayment('sedad')">
+                                    <input type="radio" name="payment" value="sedad" id="paySedad">
+                                    <label for="paySedad" class="ms-2 d-flex align-items-center justify-content-between flex-grow-1">
+                                        <div>
+                                            <i class="bi bi-wallet2 text-warning fs-4"></i>
+                                            <strong class="ms-2">Sedad</strong>
+                                        </div>
+                                        <small class="text-muted">Portefeuille mobile</small>
+                                    </label>
+                                </div>
+
+                                <div class="payment-option" onclick="selectPayment('bimbank')">
+                                    <input type="radio" name="payment" value="bimbank" id="payBimbank">
+                                    <label for="payBimbank" class="ms-2 d-flex align-items-center justify-content-between flex-grow-1">
+                                        <div>
+                                            <i class="bi bi-bank text-danger fs-4"></i>
+                                            <strong class="ms-2">BimBank</strong>
+                                        </div>
+                                        <small class="text-muted">Transfert bancaire</small>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Total -->
+                            <div class="card bg-light border-0 p-3 mb-4">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <h5 class="mb-0">Total à payer</h5>
+                                    <h3 class="text-success mb-0" id="totalPrice">0 MRU</h3>
+                                </div>
+                            </div>
+
+                            <!-- Conditions -->
+                            <div class="form-check mb-4">
+                                <input class="form-check-input" type="checkbox" id="acceptConditions" required>
+                                <label class="form-check-label" for="acceptConditions">
+                                    J'accepte les <a href="#">conditions d'utilisation</a> et la <a href="#">politique de confidentialité</a>
+                                </label>
+                            </div>
+
+                            <!-- Boutons -->
+                            <div class="d-flex gap-3">
+                                <a href="spectacles.html" class="btn btn-outline-secondary flex-fill">
+                                    <i class="bi bi-arrow-left"></i> Retour
+                                </a>
+                                <button type="submit" class="btn btn-success flex-fill">
+                                    <i class="bi bi-check-circle"></i> Confirmer la réservation
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h5 class="fw-bold mb-3"><i class="bi bi-stars"></i> BILLETS MAURITANIE</h5>
+                    <p>Votre plateforme de réservation de spectacles en Mauritanie. Paiement mobile sécurisé.</p>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5 class="fw-bold mb-3">Liens rapides</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="spectacles.html">Spectacles</a></li>
+                        <li><a href="mes-billets.html">Mes billets</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="admin.html">Administration</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5 class="fw-bold mb-3">Contact</h5>
+                    <p><i class="bi bi-telephone-fill"></i> +222 45 25 00 00</p>
+                    <p><i class="bi bi-envelope-fill"></i> contact@billets-mr.com</p>
+                    <p><i class="bi bi-geo-alt-fill"></i> Nouakchott, Mauritanie</p>
+                </div>
+            </div>
+            <hr class="border-light">
+            <p class="text-center mb-0 small">
+                © 2025 Billets Mauritanie. Tous droits réservés.
+            </p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Initialiser le formulaire au chargement
+        document.addEventListener('DOMContentLoaded', function() {
+            initReservationForm();
+        });
+        
+        // Fonction pour changer le nombre de places
+        function changePlaces(change) {
+            const input = document.getElementById('nbPlaces');
+            let value = parseInt(input.value) + change;
+            
+            // Limiter entre 1 et 10
+            if (value < 1) value = 1;
+            if (value > 10) value = 10;
+            
+            input.value = value;
+            
+            // Déclencher l'événement input pour mettre à jour le prix
+            input.dispatchEvent(new Event('input'));
+        }
+        
+        // Sélectionner un mode de paiement
+        function selectPayment(method) {
+            // Retirer la classe selected de toutes les options
+            document.querySelectorAll('.payment-option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            
+            // Ajouter la classe selected à l'option cliquée
+            event.currentTarget.classList.add('selected');
+            
+            // Cochez le radio correspondant
+            const radio = event.currentTarget.querySelector('input[type="radio"]');
+            if (radio) radio.checked = true;
+        }
+    </script>
+</body>
+</html>
